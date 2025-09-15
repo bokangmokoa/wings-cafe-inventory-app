@@ -7,9 +7,9 @@ import Sales from './components/Sales';
 import Inventory from './components/Inventory';
 import Customer from './components/Customer';
 import Reporting from './components/Reporting';
+import Footer from './components/Footer';
 import './App.css';
 
-// Initial products data - moved outside the component
 const initialProducts = [
   {
     id: 1,
@@ -66,8 +66,9 @@ const initialProducts = [
 function App() {
   const [currentView, setCurrentView] = useState('dashboard');
   const [products, setProducts] = useState([]);
+  const [transactions, setTransactions] = useState([]);
 
-  // Load data from localStorage on component mount or use initial products
+  // Load data from localStorage on component mount or use initial products and transactions
   useEffect(() => {
     const savedProducts = localStorage.getItem('inventoryProducts');
     if (savedProducts) {
@@ -77,12 +78,24 @@ function App() {
       setProducts(initialProducts);
       localStorage.setItem('inventoryProducts', JSON.stringify(initialProducts));
     }
+
+    const savedTransactions = localStorage.getItem('inventoryTransactions');
+    if (savedTransactions) {
+      setTransactions(JSON.parse(savedTransactions));
+    } else {
+      // Start with empty transactions array
+      setTransactions([]);
+    }
   }, []); // Removed initialProducts from dependency array since it's now constant
 
-  // Save data to localStorage whenever products change
+  // Save data to localStorage whenever products or transactions change
   useEffect(() => {
     localStorage.setItem('inventoryProducts', JSON.stringify(products));
   }, [products]);
+
+  useEffect(() => {
+    localStorage.setItem('inventoryTransactions', JSON.stringify(transactions));
+  }, [transactions]);
 
   const addProduct = (newProduct) => {
     setProducts(prev => [...prev, newProduct]);
@@ -110,6 +123,11 @@ function App() {
     );
   }, []);
 
+  // Function to record a transaction
+  const recordTransaction = (transaction) => {
+    setTransactions(prev => [...prev, transaction]);
+  };
+
   const renderCurrentView = () => {
     switch (currentView) {
       case 'dashboard':
@@ -131,13 +149,19 @@ function App() {
           />
         );
       case 'sales':
-        return <Sales />;
+        return (
+          <Sales
+            products={initialProducts}
+            recordTransaction={recordTransaction}
+            updateStock={updateStock}
+          />
+        );
       case 'inventory':
         return <Inventory />;
       case 'customers':
         return <Customer />;
       case 'reporting':
-        return <Reporting />;
+        return <Reporting products={products} transactions={transactions} />;
       default:
         return <Dashboard initialProducts={initialProducts} customProducts={products} />;
     }
@@ -145,10 +169,11 @@ function App() {
 
   return (
     <div className="app">
-      <Navigation currentView={currentView} setCurrentView={setCurrentView} />
+      <Navigation currentView={currentView} setCurrentView={setCurrentView} transactions={transactions} />
       <main className="main-content">
         {renderCurrentView()}
       </main>
+      <Footer />
     </div>
   );
 }

@@ -1,0 +1,4 @@
+- [x] Modify App.js to pass initialProducts to Sales component instead of products
+- [x] Update App.js to always render Footer component
+- [ ] Test that Sales view displays initial products
+- [ ] Verify footer appears on Sales page

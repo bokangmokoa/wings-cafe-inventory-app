@@ -11,10 +11,15 @@ body {
   color: #333;
   background-color: #f4f4f4;
   overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 .app {
   display: flex;
+  flex-direction: column;
+  flex: 1;
   min-height: 100vh;
 }
 
@@ -23,7 +28,7 @@ body {
   flex: 1;
   padding: 20px;
   background-color: #f8f5f0;
-  min-height: 100vh;
+  min-height: calc(100vh - 70px);
   transition: margin-left 0.3s ease;
   margin-left: 250px;
   /* Default for desktop */
@@ -141,4 +146,21 @@ body {
 
 .data-table tr:hover {
   background-color: #FFF9C4;
+}
+
+/* Footer styles */
+.footer {
+  background: linear-gradient(135deg, #8B5A2B 0%, #6D4C41 100%);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  width: 100%;
+  position: relative;
+  margin-top: auto;
+}
+
+.footer-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-family: 'Arial', sans-serif;
 }

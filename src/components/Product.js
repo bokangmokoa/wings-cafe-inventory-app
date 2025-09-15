@@ -180,10 +180,7 @@ function Product({ products = [], addProduct, updateProduct, deleteProduct }) {
                 <td>{product.quantity}</td>
                 <td>
                   <button onClick={() => handleEdit(product)}>Edit</button>
-                  {/* Only allow delete for custom products */}
-                  {!initialProductsData.some(p => p.id === product.id) && (
-                    <button onClick={() => deleteProduct(product.id)}>Delete</button>
-                  )}
+                  <button onClick={() => deleteProduct(product.id)}>Delete</button>
                 </td>
               </tr>
             ))}

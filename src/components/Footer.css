@@ -1,0 +1,15 @@
+.footer {
+    background: linear-gradient(135deg, #8B5A2B 0%, #6D4C41 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    position: relative;
+    margin-top: auto;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 0.9rem;
+    font-family: 'Arial', sans-serif;
+}
